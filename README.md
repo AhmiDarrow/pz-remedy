@@ -2,6 +2,8 @@
 
 Faster Project Zomboid start-up with large mod lists.
 
+We recommend pairing PZRemedy with PZOptimizer (PZO, Project Zomboid Optimiser) for the best results. They cover different parts of the game and run together; see "Left to other mods".
+
 On Build 42.22.2 it also shortens dedicated-server start, and joining a server or loading a save. It is a stand-alone mod, and other mods need no changes or compatibility patches. Every fix is on by default, and every fix gives the game's own results: the tests compare each one with the game's code (or Viewpoint's), entry for entry and bit for bit. The one exception is when ZombieBuddy patches take effect during start-up (ZombieBuddy batching, below). Each fix turns itself off when its own checks fail (see "Safe across updates") or when you switch it off.
 
 Current version: 0.5.1. The built mod is `PZRemedy/42/` in this repository (`mod.info` and `media/java/PZRemedy.jar`).
