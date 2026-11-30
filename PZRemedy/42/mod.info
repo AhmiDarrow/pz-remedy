@@ -1,0 +1,8 @@
+name=PZRemedy
+id=PZRemedy
+description=Faster start-up with big mod lists. Indexes mod and Lua folders with one walk per folder instead of disk checks per file, parses script files in linear instead of quadratic time, makes Project Viewpoint's model-pack paths resolve from remembered folder listings, and has ZombieBuddy rebuild each patched class once at start-up instead of once per Java mod. Folder, script and path results are identical to the game's own; ZombieBuddy patches take effect at the end of start-up mod loading instead of one by one. Other mods need no patches, and fixes for other mods only act when those mods are loaded. Each fix only applies to the exact code it was checked against, so a game or mod update turns that fix off instead of breaking anything. Works through ZombieBuddy, or without it as a Java agent (see README).
+modversion=0.5.1
+versionMin=42.22
+javaJarFile=media/java/PZRemedy.jar
+javaPkgName=pzremedy
+ZBVersionMin=2.3.0

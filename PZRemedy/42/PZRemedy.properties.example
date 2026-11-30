@@ -1,0 +1,46 @@
+# PZRemedy settings. Every line is optional; a missing line means the default.
+# true = on, false = off. A JVM option -Dpzremedy.<name>=false overrides this file.
+# Changes apply the next time the game starts.
+
+# all of PZRemedy (false = it does nothing at all)
+enabled=true
+
+# folder scan: one walk per mod folder instead of disk checks per file
+scan=true
+
+# Lua folder scan: one listing and one canonical path per Lua folder
+lua=true
+
+# script tokenizer: linear time instead of copying the rest of the text after each block
+scripts=true
+
+# Project Viewpoint pack paths: remembered folder listings (only acts when Viewpoint is loaded)
+packpath=true
+
+# vehicle zone check at world load: one pass instead of comparing every zone with every other, per map folder
+vehiclezones=true
+
+# collision-map setup at world load (servers, single player): each cell's lot headers found once, not once per chunk
+collision=true
+
+# lot-header lookups (every chunk at world load): the game's file-name cache hashes cells badly; same names, well-spread map
+lotheaders=true
+
+# zombie-population noise at map load: the closest points found in one pass instead of sorting them all for every sample
+zombienoise=true
+
+# multiplayer checksum: the next files of a folder read ahead on a few threads (same bytes, same order)
+readahead=true
+
+# room-id check at world load: each room's position in its cell found once per cell, not by a list search per room
+roomids=true
+
+# dedicated servers: imported animations kept between starts (rebuilt with the game's own code; off when PZO is present)
+animcache=true
+
+# ZombieBuddy batching: each patched class rebuilt once at start-up (only acts when ZombieBuddy is loaded)
+zbbatch=true
+
+# log every decision and every hand-back to the game's own code (default off)
+verbose=false
+
