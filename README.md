@@ -12,28 +12,28 @@ Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=384834261
 
 ## Results
 
-Measured on an i9-10900K with an NVMe SSD and 64 GB of RAM, 2026-11-16 to 11-19. Times with other work on the PC say so.
+Measured on an i9-10900K with an NVMe SSD and 64 GB of RAM. The client start-up comparison is one launch per configuration on 2026-12-01, using the same 192-mod list and PZRemedy 0.5.1 as a Java agent. The folder scan, ZombieBuddy, and server join results below are from November 16–19.
+
+| Client start-up (without PZOptimiser) | Before | With PZRemedy |
+|---|---|---|
+| First log line to the end of the logo screen | 151.6 s | 68.7 s |
 
 | What | Before | With PZRemedy |
 |---|---|---|
-| Game start to the main menu, 192 mods | 153–205 s | 70–77 s (0.3, quiet PC); 77 s from the first log line with 0.5.1 and PZO |
 | Indexing 148,960 mod and game files (folder scan) | 24.6 s | 2.1–4.4 s in game |
 | ZombieBuddy patches at start-up, 192-mod list | 205–213 class rebuilds, one per mod per class | one rebuild of each of 123–128 classes |
-| Dedicated server with Springfield, Kentucky and Real USA (89,107 map cells), to "SERVER STARTED" | about 882 s | 377 s (0.5.0, other work running) |
-| Dedicated server with Springfield and Kentucky, to "SERVER STARTED" | 51.9 s (animation cache empty) | 40.6 s (animation cache filled) |
-| Joining that Springfield + Kentucky server | | 44 s from "connect" to in game |
+| Joining a Springfield + Kentucky server | | 44 s from "connect" to in game |
 
-The Real USA server, stage by stage:
+The dedicated-server comparison uses Springfield, Kentucky, and Real USA together (83,490 map cells). On 2026-12-01, each configuration started a fresh world with the same seed and mod list. PZRemedy 0.5.1 ran as a Java agent with an empty animation cache. Both runs used the same script and Lua checksums and ran without PZOptimiser.
 
-| Stage | Before | 0.5.0 |
+| Dedicated-server start-up | Before | With PZRemedy |
 |---|---|---|
-| Mod files (`ZomboidFileSystem.loadMods`) | 77–92 s | 2–3 s |
-| Lua, from the script checksum to the Lua checksum | 120–147 s | 25–70 s (busy PC) |
-| Map cells (lot headers and zombie-population noise) | 172–267 s | 143 s |
-| Map zones | about 132 s | 67 s |
-| Collision setup (`MapCollisionData.init`) | 108 s | 9 s |
-
-PZO (Project Zomboid Optimiser) was installed on the client for the later launches. It speeds up other parts of the client (see "Left to other mods"), so client numbers with PZO are not PZRemedy's alone.
+| Process launch to `SERVER STARTED` | 218.0 s | 75.8 s |
+| Mod files (`ZomboidFileSystem.loadMods`) | 31.5 s | 1.3 s |
+| Lua, from the script checksum to the Lua checksum | 15.2 s | 13.6 s |
+| Map scan and cell loading | 69.6 s | 15.6 s |
+| Map zones, from cell load completion to item preprocessing | 27.6 s | 22.8 s |
+| Collision setup (`MapCollisionData.init`) | 53.7 s | 3.6 s |
 
 ## Install
 
@@ -60,7 +60,7 @@ Measured on a 192-mod list (148,187 files to index, 20,487 Viewpoint models), wi
 
 ### World load: dedicated-server start, joining a server, loading a save
 
-Measured on a dedicated server with Springfield, Kentucky and Real USA (89,107 map cells, 495k zones) unless the row says otherwise. These fixes act through the Java agent only:
+These earlier measurements used a dedicated server with Springfield, Kentucky and Real USA (89,107 map cells, 495k zones) unless the row says otherwise. These fixes act through the Java agent only:
 
 | Where | The game does | PZRemedy does | Measured |
 |---|---|---|---|
